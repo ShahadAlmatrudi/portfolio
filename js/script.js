@@ -83,6 +83,19 @@
       $('.coolline', pic).animate([{ transform: 'scaleY(2.1)' }, { transform: 'scaleY(1)' }],
         { duration: 1700, delay: 500, easing: ease, fill: 'backwards' });
     }
+    const route = $('.route', pic);
+    if (route) {
+      route.animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 1' }], { duration: 1900, easing: 'ease-in-out', fill: 'backwards' });
+      $$('.stops g', pic).forEach((g, i) => g.animate(
+        [{ transform: 'scale(0)' }, { transform: 'scale(1.2)', offset: .7 }, { transform: 'scale(1)' }],
+        { duration: 420, delay: [0, 950, 1750][i], easing: 'ease-out', fill: 'backwards' }));
+    }
+    $$('.sizes rect', pic).forEach((r, i) => r.animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: 800, delay: i * 130, easing: ease, fill: 'backwards' }));
+    $$('.runners g', pic).forEach((g, i) => g.animate(
+      [{ transform: `translateX(${[-190, -250, -150][i]}px)` }, { transform: 'none' }],
+      { duration: [2000, 1800, 2200][i], easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'backwards' }));
     $$('.bars rect', pic).forEach((r, i) => r.animate(
       [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
       { duration: 900, delay: i * 90, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'backwards' }));
