@@ -29,7 +29,7 @@ assets/           logo and favicon
 
 ## Contact form
 
-Set `FORM_ID` in `js/script.js` to a Formspree form ID. While it is empty, the form opens the visitor's email app instead.
+Messages are sent through Formspree, using `FORM_ID` in `js/script.js`. If it is empty, the form opens the visitor's email app instead.
 
 ## Updating
 
