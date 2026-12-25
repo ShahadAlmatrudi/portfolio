@@ -24,7 +24,7 @@ Open `index.html` in a browser.
 index.html        page content
 css/styles.css    colors, layout and themes
 js/script.js      animation, theme switch and contact form
-assets/           logo and favicon
+assets/           logo and favicon, and the image shown when the link is shared
 ```
 
 ## Contact form
