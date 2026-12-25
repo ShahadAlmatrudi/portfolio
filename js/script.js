@@ -108,11 +108,15 @@
 
   /* Copy email. */
   const copy = $('#copy');
+  const tip = $('#tip');
+  let back;
   copy.addEventListener('click', async () => {
     let ok = true;
     try { await navigator.clipboard.writeText('almatrudishahad@gmail.com'); } catch (e) { ok = false; }
-    copy.textContent = ok ? 'Copied' : 'Select the address above';
-    setTimeout(() => { copy.textContent = 'Copy email'; }, 2000);
+    tip.textContent = ok ? 'Copied' : 'Could not copy';
+    copy.classList.toggle('ok', ok);
+    clearTimeout(back);
+    back = setTimeout(() => { copy.classList.remove('ok'); tip.textContent = 'Copy email'; }, 1800);
   });
 
   /* Contact form.

@@ -106,7 +106,23 @@ dd{font-weight:500}
 footer{background:var(--field);color:var(--cream);padding-block:clamp(72px,9vw,120px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
 footer h2{color:inherit}
 footer p{margin-top:14px;font-weight:300}
-.mail{display:inline-block;margin-top:26px;font-size:clamp(19px,2.900vw,32px);font-weight:500;overflow-wrap:anywhere;text-decoration-thickness:2px;text-underline-offset:8px}
+.reach{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.mail{display:flex;max-width:100%}
+.reach .btn{gap:10px}
+.reach .btn:hover{transform:none}
+.mail .btn{border-radius:8px 0 0 8px;padding:0 18px}
+.mail .btn:hover{background:#fff}
+.reach svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reach .solid{fill:currentColor;stroke:none}
+.copy{position:relative;width:50px;flex:none;display:grid;place-items:center;border:2px solid var(--cream);border-radius:0 8px 8px 0;background:none;color:inherit;cursor:pointer;transition:background-color .2s,color .2s}
+.copy:hover{background:var(--cream);color:#323C26}
+.copy svg{grid-area:1/1;transition:opacity .2s,transform .3s cubic-bezier(.3,1.4,.5,1)}
+.copy .i-done,.copy.ok .i-copy{opacity:0;transform:scale(.4)}
+.copy.ok .i-done{opacity:1;transform:none}
+.tip{position:absolute;top:calc(100% + 10px);left:50%;translate:-50% -4px;padding:7px 11px;border-radius:6px;background:var(--cream);color:#272A24;font:500 14px/1.2 "Readex Pro",Inter,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s}
+.tip{z-index:2}.tip::after{content:"";position:absolute;bottom:100%;left:50%;translate:-50%;border:6px solid transparent;border-bottom-color:var(--cream)}
+.copy:hover .tip,.copy:focus-visible .tip,.copy.ok .tip{opacity:1;translate:-50% 0}
+@media(max-width:480px){.mail{width:100%}.mail .btn{flex:1;padding:0 10px;font-size:clamp(12.5px,3.7vw,15px);gap:8px;white-space:nowrap}.tip{left:auto;right:-2px;translate:0 -4px}.tip::after{left:auto;right:19px;translate:0}.copy:hover .tip,.copy:focus-visible .tip,.copy.ok .tip{translate:0 0}}
 .field{margin-bottom:18px}
 label{display:block;margin-bottom:6px;font-size:15px}
 .field input,textarea{display:block;width:100%;min-height:50px;padding:12px 14px;border:2px solid #A9B18D;border-radius:8px;background:#F2F2EA;color:#272A24;font:inherit;font-size:16px;resize:vertical;transition:border-color .2s}
