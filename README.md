@@ -30,3 +30,7 @@ assets/           logo and favicon
 ## Contact form
 
 Set `FORM_ID` in `js/script.js` to a Formspree form ID. While it is empty, the form opens the visitor's email app instead.
+
+## Updating
+
+After changing the CSS or JavaScript, raise the `?v=` number on both links in `index.html`, so returning visitors get the new files instead of cached ones.
