@@ -53,26 +53,16 @@
     });
   }
 
-  /* The pen keeps going down the page as you scroll. */
-  const trail = $('#trail');
-  const work = $('#projects');
-  let queued = false;
-  function draw() {
-    queued = false;
-    const b = work.getBoundingClientRect();
-    const p = calm.matches ? 1 : Math.min(1, Math.max(0, (innerHeight * .8 - b.top) / b.height));
-    trail.style.strokeDashoffset = 1 - p;
-    trail.style.visibility = p > 0 ? 'visible' : 'hidden';
-  }
-  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-  addEventListener('scroll', ask, { passive: true });
-  addEventListener('resize', ask);
-  draw();
-
   /* The route is drawn on the map when it is reached, as in the app. */
+  let drawing;
   function play(pic) {
     if (calm.matches) return;
-    $('.walk', pic).animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 1' }], { duration: 2000, easing: 'ease-in-out', fill: 'backwards' });
+    const full = $('.full', pic);
+    full.setAttribute('mask', 'url(#walk)');
+    drawing?.cancel();
+    drawing = $('.walk', pic).animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 1' }], { duration: 2000, easing: 'ease-in-out', fill: 'backwards' });
+    /* once the route is finished, show the whole picture */
+    drawing.onfinish = () => full.removeAttribute('mask');
   }
   const seen = new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) { play(e.target); seen.unobserve(e.target); }

@@ -5,7 +5,6 @@ My personal portfolio: selected projects, background and contact details.
 ## What's inside
 
 - An Arabic calligraphy logo that writes itself when the page opens
-- A line that draws down the page as you scroll
 - Moving previews and real screenshots of the projects
 - Light and dark themes
 - Works on phones, and turns animation off for visitors who prefer reduced motion
