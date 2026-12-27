@@ -73,16 +73,6 @@
   const ease = 'cubic-bezier(.2,.8,.2,1)';
   function play(pic) {
     if (calm.matches) return;
-    const film = $('.film', pic);
-    if (film) {
-      film.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
-        { duration: 1500, delay: 300, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'backwards' });
-      $('.dim', pic).animate([{ fill: '#F6E7B4' }, { fill: '#D3C49F' }],
-        { duration: 1500, delay: 300, easing: 'ease-in-out', fill: 'backwards' });
-      /* both sides start equally hot, then the covered side cools */
-      $('.coolline', pic).animate([{ transform: 'scaleY(2.1)' }, { transform: 'scaleY(1)' }],
-        { duration: 1700, delay: 500, easing: ease, fill: 'backwards' });
-    }
     const route = $('.route', pic);
     if (route) {
       route.animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 1' }], { duration: 1900, easing: 'ease-in-out', fill: 'backwards' });
@@ -96,12 +86,6 @@
     $$('.runners g', pic).forEach((g, i) => g.animate(
       [{ transform: `translateX(${[-190, -250, -150][i]}px)` }, { transform: 'none' }],
       { duration: [2000, 1800, 2200][i], easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'backwards' }));
-    $$('.bars rect', pic).forEach((r, i) => r.animate(
-      [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
-      { duration: 900, delay: i * 90, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'backwards' }));
-    const goal = $('.goal', pic);
-    if (goal) goal.animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '.68 1' }],
-      { duration: 1300, delay: 350, easing: ease, fill: 'backwards' });
   }
   const seen = new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) { play(e.target); seen.unobserve(e.target); }

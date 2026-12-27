@@ -72,19 +72,6 @@ h1{font-size:clamp(40px,5.200vw,66px)}
 .go:hover{transform:translateY(-2px)}
 
 /* drawings */
-.f2{fill:#C9CFB2}
-.wall{fill:#E3D9C4}.floor{fill:#C9B795}.frame{fill:#F7F5EC}
-.sky{fill:#A9CBD3}.sun{fill:#F2C14E}.hill{fill:#7F9160}
-.film{fill:#3E4A2F;opacity:.62;transform-box:fill-box;transform-origin:top}.bar{stroke:#F7F5EC;stroke-width:8}
-.light{fill:#F6E7B4}.dim{fill:#D3C49F}
-.heat path,.level path{fill:none;stroke-width:16;stroke-linecap:round}.heat path{stroke:#F7F5EC}
-.level path{transform-box:fill-box;transform-origin:bottom}.level .hotline{stroke:#B5533C}.level .coolline{stroke:#3E4A2F}
-.shade{fill:#A9B18D}.screen{fill:#FBFBF6}.side{fill:#3E4A2F}
-.nav rect{fill:#8C987A}.base path{stroke:#C9CCBC;stroke-width:2}
-.bars rect{fill:#8C9A70;transform-box:fill-box;transform-origin:bottom}.bars .hot{fill:#B5533C}
-.goal0,.goal{fill:none;stroke-width:14;stroke:#E1E4D3}.goal{stroke:#3E4A2F;stroke-dasharray:.68 1}
-.rows rect{fill:#DDE0CF}
-
 .more{margin-top:clamp(72px,9vw,120px);font-size:28px;color:var(--olive)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.600vw,34px);margin-top:26px}
 .card{display:flex;flex-direction:column;text-decoration:none}
