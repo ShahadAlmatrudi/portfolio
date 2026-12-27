@@ -32,7 +32,7 @@ nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-b
 .mark svg{width:84px;display:block;fill:currentColor}
 .links{display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
 .links a{text-decoration:none;padding-block:10px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 2px no-repeat;transition:background-size .3s}
-.links a:hover{background-size:100% 2px}
+.links a:hover,.links a[aria-current]{background-size:100% 2px}
 #theme{width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer;padding:10px}
 #theme svg{display:block;fill:none;stroke:currentColor;stroke-width:2;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 #theme path{fill:currentColor;stroke:none}
@@ -46,8 +46,8 @@ h1{font-size:clamp(40px,5.200vw,66px)}
 .btn:hover{transform:translateY(-2px)}
 .btn.line:hover{background:var(--cream);color:#323C26}
 .btn:active{transform:none}
-.ink{border:0;background:none;padding:0;color:var(--cream);cursor:pointer;width:100%}
-.ink svg{display:block;width:100%;overflow:visible;fill:currentColor}
+.ink{position:relative;z-index:6;border:0;background:none;padding:0;color:var(--cream);cursor:pointer;width:100%}
+.ink svg{transform-origin:0 0;display:block;width:100%;overflow:visible;fill:currentColor}
 .pen{fill:none;stroke:#fff;stroke-width:74;stroke-linecap:round;stroke-linejoin:round}
 .dots path{transform-box:fill-box;transform-origin:center}
 .facts{display:flex;flex-wrap:wrap;gap:6px 40px;padding-block:22px 26px;border-top:1px solid #ffffff33;font-size:15px}
@@ -141,7 +141,19 @@ label{display:block;margin-bottom:6px;font-size:15px}
   .list li{grid-template-columns:minmax(0,1fr)}
   footer{grid-template-columns:minmax(0,1fr)}
 }
+@media(max-width:720px){.ink{z-index:auto}}
 @media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr);gap:44px}}
+/* pictures respond to the scroll: the large ones open up, the small ones settle into a row */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .feature .pic{transform-origin:0 100%;animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 48%}
+  .flip .pic{transform-origin:100% 100%}
+  @media(min-width:641px){
+    .card{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+    .card:nth-child(1){--drop:30px}.card:nth-child(2){--drop:90px}.card:nth-child(3){--drop:150px}
+  }
+}}
+@keyframes open{from{transform:scale(.72)}}
+@keyframes settle{from{transform:translateY(var(--drop))}}
 @media(max-width:480px){.mark svg{width:64px}.links{font-size:15px;gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 

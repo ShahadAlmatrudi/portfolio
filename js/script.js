@@ -53,6 +53,51 @@
     });
   }
 
+  /* On the way down, the large name shrinks into its place in the menu, so it is never shown twice. */
+  const big = $('svg', ink);
+  const small = $('.mark svg');
+  const phone = matchMedia('(max-width: 720px)');
+  let waiting = false;
+  function travel() {
+    waiting = false;
+    const p = calm.matches ? 0 : Math.min(1, Math.max(0, scrollY / ($('.hero').offsetHeight * .55)));
+    const from = ink.getBoundingClientRect();
+    if (phone.matches && !calm.matches) { /* no room to travel: it goes behind the menu and the small one rises */
+      const gone = Math.min(1, Math.max(0, (68 + from.height * .5 - from.bottom) / (from.height * .5)));
+      big.style.transform = big.style.visibility = ink.style.pointerEvents = '';
+      small.style.opacity = gone;
+      small.style.transform = `translateY(${(1 - gone) * 24}px)`;
+      return;
+    }
+    small.style.transform = '';
+    const to = small.getBoundingClientRect();
+    const unit = to.width / 566; /* both drawings share one grid, 566 wide in the menu and 600 here */
+    const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+    const rise = ease(p / .65); /* up and smaller first, then along the menu, clear of the text */
+    const slide = ease((p - .4) / .6);
+    const x = (to.left - 17 * unit - from.left) * slide;
+    const y = (to.top - 16 * unit - from.top) * rise;
+    const size = 1 + (unit * 600 / from.width - 1) * rise;
+    big.style.transform = p ? `translate(${x}px,${y}px) scale(${size})` : '';
+    big.style.visibility = p === 1 ? 'hidden' : '';
+    ink.style.pointerEvents = p > .05 ? 'none' : '';
+    small.style.opacity = p === 1 || calm.matches ? 1 : 0;
+  }
+  const move = () => { if (!waiting) { waiting = true; requestAnimationFrame(travel); } };
+  addEventListener('scroll', move, { passive: true });
+  addEventListener('resize', move);
+  calm.addEventListener('change', move);
+  travel();
+
+  /* The menu underlines the part of the page being read. */
+  const links = $$('.links a');
+  const parts = new IntersectionObserver(list => list.forEach(e => {
+    const link = links.find(a => a.hash === '#' + e.target.id);
+    if (e.isIntersecting) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }), { rootMargin: '-45% 0px -55% 0px' });
+  links.forEach(a => parts.observe($(a.hash)));
+
   /* The route is drawn on the map when it is reached, as in the app. */
   let drawing;
   function play(pic) {
