@@ -95,6 +95,20 @@
     p.addEventListener('pointerenter', () => play(p));
   });
 
+  /* Project previews play while they are on screen. With reduced motion only the still shows. */
+  const onScreen = new Set();
+  const roll = v => {
+    if (onScreen.has(v) && !calm.matches) v.play().catch(() => {});
+    else v.pause();
+  };
+  const previews = $$('.shot video');
+  const watch = new IntersectionObserver(list => list.forEach(e => {
+    onScreen[e.isIntersecting ? 'add' : 'delete'](e.target);
+    roll(e.target);
+  }), { threshold: .25 });
+  previews.forEach(v => { v.muted = true; watch.observe(v); });
+  calm.addEventListener('change', () => previews.forEach(roll));
+
   /* Light and dark. */
   $('#theme').addEventListener('click', () => {
     const root = document.documentElement;
