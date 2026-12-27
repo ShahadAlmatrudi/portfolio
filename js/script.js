@@ -69,23 +69,10 @@
   addEventListener('resize', ask);
   draw();
 
-  /* Each drawing comes alive when it is reached. */
-  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  /* The route is drawn on the map when it is reached, as in the app. */
   function play(pic) {
     if (calm.matches) return;
-    const route = $('.route', pic);
-    if (route) {
-      route.animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 1' }], { duration: 1900, easing: 'ease-in-out', fill: 'backwards' });
-      $$('.stops g', pic).forEach((g, i) => g.animate(
-        [{ transform: 'scale(0)' }, { transform: 'scale(1.2)', offset: .7 }, { transform: 'scale(1)' }],
-        { duration: 420, delay: [0, 950, 1750][i], easing: 'ease-out', fill: 'backwards' }));
-    }
-    $$('.sizes rect', pic).forEach((r, i) => r.animate(
-      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
-      { duration: 800, delay: i * 130, easing: ease, fill: 'backwards' }));
-    $$('.runners g', pic).forEach((g, i) => g.animate(
-      [{ transform: `translateX(${[-190, -250, -150][i]}px)` }, { transform: 'none' }],
-      { duration: [2000, 1800, 2200][i], easing: 'cubic-bezier(.3,.1,.3,1)', fill: 'backwards' }));
+    $('.walk', pic).animate([{ strokeDasharray: '0 1' }, { strokeDasharray: '1 1' }], { duration: 2000, easing: 'ease-in-out', fill: 'backwards' });
   }
   const seen = new IntersectionObserver(list => list.forEach(e => {
     if (e.isIntersecting) { play(e.target); seen.unobserve(e.target); }

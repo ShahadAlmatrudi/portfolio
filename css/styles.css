@@ -71,7 +71,7 @@ h1{font-size:clamp(40px,5.200vw,66px)}
 .go{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;padding:0 22px;border-radius:8px;background:light-dark(#A84A34,#B5533C);color:#fff;font-weight:500;text-decoration:none;transition:transform .2s}
 .go:hover{transform:translateY(-2px)}
 
-/* drawings */
+/* screenshots of the other projects */
 .more{margin-top:clamp(72px,9vw,120px);font-size:28px;color:var(--olive)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.600vw,34px);margin-top:26px}
 .card{display:flex;flex-direction:column;text-decoration:none}
@@ -82,15 +82,12 @@ h1{font-size:clamp(40px,5.200vw,66px)}
 .code::after{content:"→";display:inline-block;margin-left:8px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .card:hover .code::after{transform:translateX(6px)}
 .small{margin-top:clamp(52px,6vw,80px);font-size:22px}
-.f1{fill:#3E4A2F}.land{fill:#E6E4D3}.road{fill:none;stroke:#FAF9F1;stroke-width:16}.block{fill:#BFC6A6}.goal-block{fill:#8C9A70}
-.route{fill:none;stroke:#B5533C;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
-.stops circle{fill:#3E4A2F}.stops g,.runners g{transform-box:fill-box;transform-origin:center}
-.card text{fill:#F2F2EA;font:600 17px "Readex Pro",Inter,sans-serif;text-anchor:middle}
-.twig{fill:none;stroke:#A9B18D;stroke-width:2}.fold{fill:#E9C46A}
-.sizes rect{fill:#C9CFB2;transform-box:fill-box;transform-origin:left}.sizes .hot{fill:#D9765C}
-.turf{fill:#7F9160}.dirt{fill:#D2B98F}.lane{stroke:#E7D7B8;stroke-width:3;stroke-dasharray:16 12}.rail{fill:none;stroke:#F7F5EC;stroke-width:5}
-.chalk{fill:#F7F5EC}.check{fill:#2A3320}.dust{stroke:#EFE3CA;stroke-width:5;stroke-linecap:round}
-.s1{fill:#B5533C}.s2{fill:#3E4A2F}.s3{fill:#2F6F7E}.runners text{font-size:21px}
+.screen{display:grid;box-shadow:0 0 0 1px light-dark(#C9CFB2,#3B4430)}
+.screen img{grid-area:1/1;display:block;width:100%;height:auto}
+.walk{fill:none;stroke:#fff;stroke-width:34}
+.views img+img{opacity:0;animation:view 12s 4s infinite}
+.views img:nth-child(3){animation-delay:8s}
+@keyframes view{0%{opacity:0}5%,33.3%{opacity:1}38.3%,100%{opacity:0}}
 .list{margin-top:18px;border-top:2px solid var(--olive);background:var(--bg)}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:6px 32px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--rule);transition:padding .35s cubic-bezier(.2,.8,.2,1),background-color .35s}
 .list li:hover{padding-inline:18px;background:var(--tint)}
